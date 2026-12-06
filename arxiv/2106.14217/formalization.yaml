@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2106.14217"
+  description: "Lean 4 formalization of the CFSG-free part of Cameron, Manna, Mehatari, On finite groups whose power graph is a cograph (arXiv:2106.14217): the characterization of power-cograph groups by elements of orders pr and pq (Theorem 3.1), EPPO groups, direct products, dihedral, symmetric and alternating groups."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On finite groups whose power graph is a cograph"
+    authors:
+      - "Peter J. Cameron"
+      - "Pallabi Manna"
+      - "Ranjit Mehatari"
+    id: "arxiv:2106.14217"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2021
+    url: "https://arxiv.org/abs/2106.14217"
+    source_category: "arxiv"
+    arxiv: "2106.14217"
+    arxiv_version: "v3"
+    submitted_date: "2021-06-27"
+    updated_date: "2021-09-14"
+    doi: "10.1016/j.jalgebra.2021.09.034"
+    venue: "Journal of Algebra, 591 (2022), 59-74"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
