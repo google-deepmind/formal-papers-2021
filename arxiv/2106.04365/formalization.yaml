@@ -51,5 +51,13 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
 
+fidelity:
+  divergences: >-
+    Equation (8) in the source omits the outer exponent k on the left-hand
+    side. For every m >= 2, n >= 1, k >= 2 the literal left-hand expression
+    strictly exceeds the right-hand side, and the literal m -> infinity limit
+    differs; the formalization records the witness and repair. See README,
+    Formalization Notes.
+
 review:
   status: "agent-reviewed"
